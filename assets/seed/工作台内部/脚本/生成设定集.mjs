@@ -14,6 +14,12 @@ const WATCH = process.argv.includes('--watch')
 
 const CATEGORIES = [
   {
+    key: '类型', slug: 'genre', glyph: '类', title: '类型',
+    intro: '写给谁看、写什么路数：频道、题材和目标平台。',
+    template: '类型卡.md', folder: '资料库/类型',
+    empty: '还没有类型卡。把 工作台内部/模板/类型卡.md 抄到 资料库/类型/ 就行。',
+  },
+  {
     key: '基调', slug: 'tone', glyph: '调', title: '基调',
     intro: '整本书读起来是什么感觉：句子的呼吸、气氛、说话的方式。',
     template: '基调卡.md', folder: '资料库/基调',
@@ -363,6 +369,8 @@ code{font-family:var(--mono);font-size:.88em;background:var(--paper-2);border:1p
 .legend li{display:flex;align-items:center;gap:.45em}
 
 .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 28px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.reminder{margin:0 0 20px;padding:12px 16px;border:1px solid #e0c48a;border-radius:12px;background:#fbefd5;color:#6f4c12;font-size:.9rem}
+@media (prefers-color-scheme:dark){.reminder{background:#3a2f1a;border-color:#66512b;color:#f1dca9}}
 .toolbar input[type=search]{flex:1 1 260px;min-width:0;font:inherit;font-size:1rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:.55em 1.15em;outline:none}
 .toolbar input[type=search]:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(40,84,71,.14)}
 .toolbar label{font-size:.86rem;color:var(--muted);display:inline-flex;align-items:center;gap:.35em;white-space:nowrap}
@@ -376,6 +384,7 @@ code{font-family:var(--mono);font-size:.88em;background:var(--paper-2);border:1p
 .glyph{flex:0 0 auto;width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:var(--soft);color:var(--forest);
   font-family:var(--serif);font-size:1.7rem;line-height:1;border:1px solid var(--line)}
 [data-cat="tone"] .glyph{background:#f3e9d5;color:#8c6a2e}
+[data-cat="genre"] .glyph{background:#f1e3d9;color:#8f4b36}
 [data-cat="settings"] .glyph{background:#e5e9f1;color:#4a5f86}
 [data-cat="world"] .glyph{background:#e8efe0;color:#456c3e}
 [data-cat="people"] .glyph{background:#f5e5da;color:#96532c}
@@ -389,6 +398,7 @@ code{font-family:var(--mono);font-size:.88em;background:var(--paper-2);border:1p
 .entry{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 20px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
 .entry::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line);opacity:.75}
 [data-cat="people"] .entry::before{background:#bd7b52}
+[data-cat="genre"] .entry::before{background:#b56c52}
 [data-cat="world"] .entry::before{background:#6e9567}
 [data-cat="settings"] .entry::before{background:#6d82a9}
 [data-cat="tone"] .entry::before{background:#bb964d}
@@ -506,6 +516,9 @@ function generate() {
   const entries = categories.flatMap(c => c.entries)
   const confirmed = entries.filter(e => e.status === 'canon' || e.status === 'published').length
   const draftCount = entries.filter(e => e.status === 'draft' || e.status === 'proposed').length
+  const reminder = draftCount > 0
+    ? `<div class="reminder">还有 <strong>${draftCount}</strong> 条设定是草稿，还没经你确认。确认之前，先别把它们当成准。<br>可以跟你的 AI 说「还有什么要我确认的？」——它会一条条念给你听。</div>`
+    : ''
   const generatedAt = (() => {
     const d = new Date()
     const p = n => String(n).padStart(2, '0')
@@ -562,10 +575,11 @@ function generate() {
     </div>
     <div class="aside-note">
       <p class="kicker">怎么刷新</p>
-      <p>改完 <code>资料库/</code>，运行 <code>node 工作台内部/脚本/生成设定集.mjs</code>。想自动刷新就加 <code>--watch</code>，再按 Ctrl+C 可以关掉。</p>
+      <p>在 DSH 里，插件会盯着 <code>资料库/</code>，一改就自动刷新这一页。其它工具：改完资料库，运行 <code>node 工作台内部/脚本/生成设定集.mjs</code>，或加 <code>--watch</code>。</p>
     </div>
   </aside>
   <main id="main">
+    ${reminder}
     <div class="toolbar">
       <label class="sr-only" for="search" style="position:absolute;left:-9999px">搜设定</label>
       <input id="search" type="search" placeholder="搜人物、地点、设定…" autocomplete="off">

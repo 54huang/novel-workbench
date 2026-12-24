@@ -12,6 +12,7 @@ import {
 } from '../lib/scaffold.js'
 import { buildWorkbenchPrompt } from '../lib/prompt.js'
 import { parseInitCommandInput } from '../index.js'
+import { startSettingsAutoRefresh } from '../lib/settings-watcher.js'
 
 function tempDir(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'novel-workbench-test-'))
@@ -37,6 +38,8 @@ test('种子文件覆盖所有关键契约、模板与脚本', () => {
     '工作台内部/模板/人物卡.md',
     '工作台内部/模板/章节正文.md',
     '工作台内部/模板/模拟试写稿.md',
+    '工作台内部/模板/类型卡.md',
+    '资料库/类型/TYPE-001-类型.md',
     '资料库/基调/TONE-001-基调.md',
     '工作台内部/脚本/可读性审读.mjs',
     '工作台内部/脚本/项目自查.mjs',
@@ -281,6 +284,7 @@ test('设定集.html：初始化时自动生成，资料库新加的人物和设
   const generator = path.join(dir, '工作台内部', '脚本', '生成设定集.mjs')
   let html = fs.readFileSync(bookPath, 'utf8')
   assert.match(html, /《未命名作品》/)
+  assert.match(html, /TYPE-001/)
   assert.match(html, /TONE-001/)
   assert.match(html, /data-entry/)
   assert.match(html, /搜人物/)
@@ -310,4 +314,22 @@ test('设定集.html：初始化时自动生成，资料库新加的人物和设
   assert.match(html, /#主角/)
   // generator only writes 设定集.html; 资料库 source remains unchanged
   assert.match(fs.readFileSync(character, 'utf8'), /status: canon/)
+})
+
+test('改完资料库后，设定集自动跟着变（watcher）', async (t) => {
+  const dir = tempDir(t)
+  initNovelProject({ root: dir })
+  const stop = startSettingsAutoRefresh(dir, { intervalMs: 50 })
+  t.after(stop)
+  fs.writeFileSync(path.join(dir, '资料库', '人物', 'CHAR-002-自动刷新测试.md'), [
+    '---', 'id: CHAR-002', 'type: character', 'title: 自动刷新测试', 'status: draft', 'updated: 2026-12-25', '---', '',
+    '# 自动刷新测试', '', '这一条应该自动出现在设定集里。', '',
+  ].join('\n'), 'utf8')
+  let html = ''
+  for (let i = 0; i < 80; i++) {
+    await new Promise(resolve => setTimeout(resolve, 50))
+    html = fs.readFileSync(path.join(dir, '设定集.html'), 'utf8')
+    if (html.includes('自动刷新测试')) break
+  }
+  assert.match(html, /自动刷新测试/)
 })

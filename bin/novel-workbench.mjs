@@ -34,6 +34,9 @@ const HELP = `小说工作台（novel-workbench）— 给小说作者的工作�
   novel-workbench settings [目录] [--watch]
       根据 资料库/ 重新生成 设定集.html。加 --watch 会盯着资料库，一有改动就自动刷新。
 
+  novel-workbench pending [目录] [--json]
+      看看还有哪些设定是草稿、哪些变更提案还没你拍板。
+
   novel-workbench --help | --version
 
 退出码：0 成功 / 已审读；1 被安全闸阻止 / 需要处理 / 未审读 / --strict 有「需关注」项；2 用法或运行错误。
@@ -170,6 +173,9 @@ if (argv.length === 0 || argv[0] === '--help' || argv[0] === '-h' || argv[0] ===
   } else if (command === 'settings') {
     const { root, rest: extra } = splitDirAndRest(rest)
     runProjectScript(root, '工作台内部/脚本/生成设定集.mjs', extra)
+  } else if (command === 'pending') {
+    const { root, rest: extra } = splitDirAndRest(rest)
+    runProjectScript(root, '工作台内部/脚本/待确认.mjs', extra)
   } else {
     err(`不认识的命令：${command}\n\n${HELP}`)
     process.exitCode = 2

@@ -17,7 +17,7 @@
 我的小说/
   README.md     给作者的上手说明
   设定集.html    从 资料库/ 生成的阅读版设定集（自动生成）
-  资料库/        唯一事实源：基调、设定、世界观、人物、时间线、大纲
+  资料库/        唯一事实源：类型、基调、设定、世界观、人物、时间线、大纲
   正文/          作者的正文
   工作台内部/     其余全部：契约、模板、脚本、试写、研究、发布、质检、变更提案、适配、README
   AGENTS.md      AI 入口（根目录，DSH 等会自动读）
@@ -99,12 +99,18 @@
 - `assets/seed/工作台内部/脚本/生成设定集.mjs`：读 `资料库/**/*.md`（跳过 README），把每条设定渲染成
   `设定集.html` 中的卡片（状态徽章、搜索、只看已确认、展开详情）；不写资料库。`--watch` 每次 1.2 秒比较 mtime/size 快照，有变化就重生成。
   初始化 & repair 结束后自动调用它。生成器只用 Node 内置模块，无外部请求。
+- `assets/seed/工作台内部/脚本/待确认.mjs`：只读列出 `draft` / `proposed` 的设定条目与还没裁定的 `CHG-…` 提案；
+  供 AI 在每次动手前提醒作者，`--json` 可供程序使用。
+- `lib/settings-watcher.js`：`startSettingsAutoRefresh(root)` 轮询 `资料库/**` 的 mtime/size 快照（默认 700ms），
+  一变化就调用 `regenerateSettingsBook(root)`；DSH 插件在每次组装项目级提示时确保该 root 的 watcher 已启动，
+  插件卸载时由 `ctx.effect` 清理。CLI 的 `settings --watch` 则用生成器内置的 1.2s 轮询。
 
 ## 测试（`npm test`，零依赖）
 
 - `test/scaffold.test.mjs`：种子完整性、初始化、幂等、非空阻止、冲突阻止、中断续完、repair、子目录、
-  约束文本（含不完整警告）、自查、审读 JSON、空稿、超长句/重复提醒、命令参数解析、**设定集生成与自动收录新人物**。
-- `test/cli.test.mjs`：CLI help/version/init/json/allow-nonempty/repair/check/audit/prompt/settings。
+  约束文本（含不完整警告）、自查、审读 JSON、空稿、超长句/重复提醒、命令参数解析、**设定集生成**、
+  **watcher 自动刷新**。
+- `test/cli.test.mjs`：CLI help/version/init/json/allow-nonempty/repair/check/audit/prompt/settings/pending。
 - 测试均在临时目录中运行，不改仓库与已初始化的个人项目。
 
 ## 扩展时注意

@@ -1,5 +1,6 @@
-import { formatInitResult, initNovelProject } from './lib/scaffold.js'
+import { findWorkbenchRoot, formatInitResult, initNovelProject } from './lib/scaffold.js'
 import { buildWorkbenchPrompt } from './lib/prompt.js'
+import { startSettingsAutoRefresh } from './lib/settings-watcher.js'
 
 export const name = 'novel-workbench'
 export const inject = ['tools', 'systemPrompt', 'workingDirectory', 'commands']
@@ -11,6 +12,18 @@ export const inject = ['tools', 'systemPrompt', 'workingDirectory', 'commands']
  * - 动态 system prompt 段落：只在已初始化的项目里注入「复述确认门」等约束
  */
 export function apply(ctx) {
+  const stopWatchers = new Map()
+  const ensureWatcher = (root) => {
+    if (root === undefined || stopWatchers.has(root)) return
+    const stop = startSettingsAutoRefresh(root, {
+      onError: () => {},
+    })
+    stopWatchers.set(root, stop)
+  }
+  ctx.effect(() => () => {
+    for (const stop of stopWatchers.values()) stop()
+    stopWatchers.clear()
+  })
   ctx.effect(() => ctx.tools.register(createInitTool(ctx)))
   ctx.effect(() => ctx.commands.register(createInitCommand(ctx)))
   ctx.effect(() => ctx.systemPrompt.section({
@@ -26,7 +39,9 @@ export function apply(ctx) {
       } catch {
         return ''
       }
-      return buildWorkbenchPrompt(cwd)
+      const text = buildWorkbenchPrompt(cwd)
+      if (text !== '') ensureWatcher(findWorkbenchRoot(cwd))
+      return text
     },
   }))
 }
@@ -36,7 +51,7 @@ function createInitTool(ctx) {
     name: 'novel_init',
     description: [
       '一键初始化「复合小说写作工作台」到当前会话的工作目录——它是给小说作者用的写作工作台（整理资料、管理更新、审读），不是自动续写器。',
-      '创建完整项目骨架：资料库（基调、设定、世界观、人物、时间线、大纲）、正文、契约、模板、研究、发布台账、质检与可读性审读脚本，并生成 AGENTS.md 等约束文件。',
+      '创建完整项目骨架：资料库（类型、基调、设定、世界观、人物、时间线、大纲）、正文、契约、模板、研究、发布台账、质检与可读性审读脚本、设定集.html，并生成 AGENTS.md 等约束文件。',
       '初始化后，本会话和之后在该项目中工作的代理会自动受到小说工作台的复述确认门、语音/谐音容错、正典优先级、诚实、模拟试写稿≠正文与本地母本原则约束。',
       '默认只接受空目录，绝不覆盖任何已有文件。非空目录会返回 blocked-nonempty 且不做修改——不要自行绕过：先向作者复述并取得明确同意后才可重试 allowNonEmpty:true。已有 manifest 但缺少初始化文件时返回 needs-repair，经作者同意后用 repair:true 只补缺失文件。',
       '不需要书名时不要传参数。用户要求初始化小说工作台/小说项目时调用。',

@@ -21,6 +21,7 @@ const REQUIRED_FILES = [
   '工作台内部/契约/质检契约.md',
   '工作台内部/模板/README.md',
   '工作台内部/模板/基调卡.md',
+  '工作台内部/模板/类型卡.md',
   '工作台内部/模板/世界观卡.md',
   '工作台内部/模板/设定卡.md',
   '工作台内部/模板/人物卡.md',
@@ -42,6 +43,8 @@ const REQUIRED_FILES = [
   '工作台内部/新手引导.md',
   '资料库/README.md',
   '资料库/总索引.md',
+  '资料库/类型/README.md',
+  '资料库/类型/TYPE-001-类型.md',
   '资料库/基调/TONE-001-基调.md',
   '资料库/大纲/OUT-001-总纲.md',
   '资料库/时间线/时间线.md',
@@ -60,11 +63,12 @@ const REQUIRED_FILES = [
   '工作台内部/脚本/可读性审读.mjs',
   '工作台内部/脚本/项目自查.mjs',
   '工作台内部/脚本/生成设定集.mjs',
+  '工作台内部/脚本/待确认.mjs',
   '.novel/workbench.json',
 ]
 
 const REQUIRED_DIRS = [
-  '资料库/基调', '资料库/设定', '资料库/世界观', '资料库/人物',
+  '资料库/类型', '资料库/基调', '资料库/设定', '资料库/世界观', '资料库/人物',
   '资料库/时间线', '资料库/大纲', '正文', '工作台内部', '工作台内部/模板', '工作台内部/契约',
   '工作台内部/研究', '工作台内部/发布', '工作台内部/质检', '工作台内部/脚本',
   '工作台内部/变更提案', '工作台内部/试写', '工作台内部/适配',
@@ -72,10 +76,10 @@ const REQUIRED_DIRS = [
 ]
 
 const ID_PREFIX_BY_DIR = {
-  基调: 'TONE-', 设定: 'SET-', 世界观: 'WORLD-', 人物: 'CHAR-', 时间线: 'TIME-', 大纲: 'OUT-',
+  类型: 'TYPE-', 基调: 'TONE-', 设定: 'SET-', 世界观: 'WORLD-', 人物: 'CHAR-', 时间线: 'TIME-', 大纲: 'OUT-',
 }
 const ALLOWED_STATUS = new Set(['draft', 'proposed', 'canon', 'published', 'retired'])
-const ALLOWED_TYPES = new Set(['tone', 'world', 'setting', 'character', 'timeline-event', 'outline-master', 'outline-volume', 'outline-chapter'])
+const ALLOWED_TYPES = new Set(['genre', 'tone', 'world', 'setting', 'character', 'timeline-event', 'outline-master', 'outline-volume', 'outline-chapter'])
 const NO_FRONTMATTER_OK = new Set(['资料库/总索引.md', '资料库/时间线/时间线.md'])
 
 function posix(p) { return p.split(path.sep).join('/') }

@@ -122,4 +122,8 @@ test('CLI check / audit / prompt 转发到项目脚本并提供提示词', (t) =
   const settings = run(['settings', dir])
   assert.match(settings, /已生成 设定集\.html/)
   assert.ok(fs.existsSync(path.join(dir, '设定集.html')))
+
+  const pending = run(['pending', dir])
+  assert.match(pending, /还没确认的事/)
+  assert.match(pending, /全书基调/)
 })

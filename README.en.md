@@ -6,6 +6,7 @@
 **A writing workbench for novelists.** It helps you keep characters, lore, timelines and the next step of your story
 in order. It is not an AI that writes novels for you — you stay the author; the tools and your AI assistant help
 you organise, review and remember.
+Primarily made for Chinese web-fiction authors (Fanqie / Qidian); other long-form writers are welcome too.
 
 [中文 README](README.md) · [Author workflow (zh)](docs/author-workflow.md) · [Why & recommendation (zh)](docs/recommendation.md)
 
@@ -19,6 +20,8 @@ Any file-capable AI can take it from there (DSH can install this repo as a plugi
 It reads the newcomer guide (`工作台内部/新手引导.md`) and asks **one small question at a time**:
 one-sentence story → first character → (optional) one world rule. Then:
 **open `设定集.html` to see what you have; just ask the AI where anything is.**
+
+![Preview of the generated setting book — cards for characters, genre, world](docs/preview.png)
 
 ## What is it?
 
@@ -43,6 +46,8 @@ It never publishes for you, never scrapes platforms, and never edits your manusc
 - **No more setting chaos.** Characters, world, rules, tone, timeline and outline each have their home, with simple forms and IDs.
 - **A setting book you can actually read.** `设定集.html` turns your library into nice cards.
   Add a new character file under `资料库/人物/` and it appears there. Search, filter “confirmed only”, see draft/canon badges.
+- **Built for web fiction.** A type card captures channel (male/female lead), genre and target platform;
+  the setting book and AI advice use it. Primarily for Fanqie / Qidian web-fiction authors.
 - **Voice-friendly.** Input is mostly dictated. If "人物" comes out as "任务" or a character's name is written with the wrong
   homophone, the AI reasons from pinyin + context, says “literal → what I think you meant”, and waits for your confirmation.
   It never silently changes your names or setting terms.
@@ -113,7 +118,7 @@ The full contracts live in `工作台内部/契约/`.
 
 ## For technical readers
 
-Node 20+, no dependencies. `npm test` (20 tests).
+Node 20+, no dependencies. `npm test` (21 tests).
 CLI: `novel-workbench init / repair / check / audit / settings / prompt`.
 Optional DSH plugin: `/novel-init`, the `novel_init` tool and automatic project-level instructions.
 More: [author workflow](docs/author-workflow.md) · [recommendation](docs/recommendation.md) · [architecture](docs/architecture.md) · MIT license.
