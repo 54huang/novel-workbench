@@ -10,7 +10,7 @@
 
 ## 最快开始：把这句话发给你的 AI
 
-> 请把 https://github.com/54huang/novel-workbench 拉取到本地并安装好用。
+> 请把 https://github.com/54huang/novel-workbench 拉取到本地，安装好（如果我用的是 DSH，就把它设置为 DSH 插件）。
 > 我是第一次用，请一步一步教我：先帮我初始化小说工作台，再告诉我先看什么、先填什么、去哪里看设定集。
 
 复制上面这段，发给你的 AI 就行：

@@ -11,7 +11,7 @@ you organise, review and remember.
 
 ## Fastest start: paste this to your AI
 
-> Fetch https://github.com/54huang/novel-workbench locally and set it up for me.
+> Fetch https://github.com/54huang/novel-workbench locally and set it up for me (install it as a DSH plugin if I use DSH).
 > This is my first time — please teach me step by step: initialize my novel workbench, tell me what to look at first,
 > what to fill in first, and where to see my setting book.
 
