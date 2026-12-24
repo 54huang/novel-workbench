@@ -31,7 +31,7 @@ node bin/novel-workbench.mjs init /tmp/novel-demo --title "示例"
 - **初始化后的文件**都在 `assets/seed/`。改它会影响所有新项目；已初始化项目不会自动被覆盖。
 - 初始化/安全逻辑在 `lib/scaffold.js`，提示词注入在 `lib/prompt.js`，CLI 在 `bin/`，DSH 插件入口 `index.js`。
 - 测试在 `test/`，用临时目录，不要改到真实项目。
-- 新加强制文件时，同步更新 `assets/seed/脚本/项目自查.mjs` 的 `REQUIRED_FILES`。
+- 新加强制文件时，同步更新 `assets/seed/工作台内部/脚本/项目自查.mjs` 的 `REQUIRED_FILES`。
 
 ## 不能破坏的约定
 
@@ -47,7 +47,7 @@ node bin/novel-workbench.mjs init /tmp/novel-demo --title "示例"
 
 - `npm test` 全部通过。
 - 说明改了什么、为什么，以及是否影响已有项目的迁移。
-- 契约/规则类改动请附上作者视角的理由：它会让写作更顺，还是只是增加门槛？
+- 工作台内部/契约/规则类改动请附上作者视角的理由：它会让写作更顺，还是只是增加门槛？
 - 不要把多个不相关的改动塞进同一个 PR。
 
 有 bug 或想法请开 issue；安全敏感问题不要公开贴细节，先看 [SECURITY.md](SECURITY.md)。

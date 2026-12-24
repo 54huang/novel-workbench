@@ -1,9 +1,0 @@
-{
-  "name": "novel-workbench-project",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "audit": "node 脚本/可读性审读.mjs",
-    "check": "node 脚本/项目自查.mjs"
-  }
-}

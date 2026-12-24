@@ -24,19 +24,30 @@ test('种子文件覆盖所有关键契约、模板与脚本', () => {
   assert.ok(files.length > 40, `expected a full seed tree, got ${files.length}`)
   for (const required of [
     'AGENTS.md',
-    '中心思想.md',
-    '契约/创作宪章.md',
-    '契约/协作协议.md',
-    '契约/设定契约.md',
-    '模板/人物卡.md',
-    '模板/章节正文.md',
+    '工作台内部/README.md',
+    '工作台内部/契约/创作宪章.md',
+    '工作台内部/契约/协作协议.md',
+    '工作台内部/契约/设定契约.md',
+    '工作台内部/适配/README.md',
+    '工作台内部/适配/claude/CLAUDE.md',
+    '工作台内部/适配/gemini/GEMINI.md',
+    '工作台内部/适配/cursor/novel-workbench.mdc',
+    '工作台内部/适配/copilot/copilot-instructions.md',
+    '工作台内部/模板/人物卡.md',
+    '工作台内部/模板/章节正文.md',
+    '工作台内部/模板/模拟试写稿.md',
     '资料库/基调/TONE-001-基调.md',
-    '脚本/可读性审读.mjs',
-    '脚本/项目自查.mjs',
-    '发布/番茄/发布台账.md',
-    '发布/起点/发布台账.md',
+    '工作台内部/脚本/可读性审读.mjs',
+    '工作台内部/脚本/项目自查.mjs',
+    '工作台内部/脚本/生成设定集.mjs',
+    '工作台内部/发布/番茄/发布台账.md',
+    '工作台内部/发布/起点/发布台账.md',
   ]) {
     assert.ok(files.includes(required), `missing seed: ${required}`)
+  }
+  assert.ok(!files.includes('中心思想.md'))
+  for (const hidden of ['CLAUDE.md', 'GEMINI.md', '.cursor/rules/novel-workbench.mdc', '.github/copilot-instructions.md']) {
+    assert.ok(!files.includes(hidden), `adapter should be hidden under 工作台内部/适配: ${hidden}`)
   }
 })
 
@@ -46,9 +57,15 @@ test('首次初始化写入完整骨架与 manifest', (t) => {
   assert.equal(result.status, 'initialized')
   assert.equal(result.name, '测试之书')
   assert.equal(result.skipped.length, 0)
-  assert.equal(result.created.length, listSeedFiles().length + 1)
+  assert.equal(result.created.length, listSeedFiles().length + 2)
+  assert.deepEqual(result.warnings, [])
+  assert.ok(fs.existsSync(path.join(dir, '设定集.html')))
+  const book = fs.readFileSync(path.join(dir, '设定集.html'), 'utf8')
+  assert.match(book, /《测试之书》/)
+  assert.match(book, /设定集/)
   assert.ok(fs.existsSync(path.join(dir, 'AGENTS.md')))
   assert.ok(fs.existsSync(path.join(dir, '资料库/人物/README.md')))
+  assert.ok(!fs.existsSync(path.join(dir, '中心思想.md')))
   const manifest = readManifest(dir)
   assert.equal(manifest.schema, 'novel-workbench/v1')
   assert.equal(manifest.name, '测试之书')
@@ -60,6 +77,7 @@ test('首次初始化写入完整骨架与 manifest', (t) => {
   assert.match(prompt, /子代理/)
   assert.match(prompt, /谐音/)
   assert.match(prompt, /模拟试写稿/)
+  assert.doesNotMatch(prompt, /中心思想/)
 })
 
 test('没有书名的默认初始化也可以用', (t) => {
@@ -106,19 +124,19 @@ test('同名冲突即使 allowNonEmpty 也被阻止，绝不覆盖已有内容',
   assert.ok(result.conflicts.includes('AGENTS.md'))
   assert.equal(fs.readFileSync(path.join(dir, 'AGENTS.md'), 'utf8'), '我自己的 AGENTS')
   assert.ok(!fs.existsSync(path.join(dir, '.novel', 'workbench.json')))
-  assert.ok(!fs.existsSync(path.join(dir, '契约')))
+  assert.ok(!fs.existsSync(path.join(dir, '工作台内部', '契约')))
 })
 
 test('中断的初始化（无 manifest、种子文件完好）只补缺失文件并续完', (t) => {
   const dir = tempDir(t)
   initNovelProject({ root: dir })
   fs.rmSync(path.join(dir, '.novel', 'workbench.json'))
-  fs.rmSync(path.join(dir, '模板', '人物卡.md'))
+  fs.rmSync(path.join(dir, '工作台内部', '模板', '人物卡.md'))
   const result = initNovelProject({ root: dir })
   assert.equal(result.status, 'initialized')
   assert.equal(result.resumed, true)
-  assert.ok(result.created.includes('模板/人物卡.md'))
-  assert.ok(fs.existsSync(path.join(dir, '模板', '人物卡.md')))
+  assert.ok(result.created.includes('工作台内部/模板/人物卡.md'))
+  assert.ok(fs.existsSync(path.join(dir, '工作台内部', '模板', '人物卡.md')))
   assert.ok(fs.existsSync(path.join(dir, '.novel', 'workbench.json')))
 })
 
@@ -126,8 +144,8 @@ test('manifest 在但缺文件 → needs-repair；repair 只补缺失，不改�
   const dir = tempDir(t)
   initNovelProject({ root: dir })
   fs.rmSync(path.join(dir, 'AGENTS.md'))
-  fs.rmSync(path.join(dir, '契约', '协作协议.md'))
-  fs.writeFileSync(path.join(dir, '中心思想.md'), '作者已填写', 'utf8')
+  fs.rmSync(path.join(dir, '工作台内部', '契约', '协作协议.md'))
+  fs.writeFileSync(path.join(dir, 'README.md'), '作者改过的说明', 'utf8')
   const broken = initNovelProject({ root: dir })
   assert.equal(broken.status, 'needs-repair')
   assert.ok(broken.missing.includes('AGENTS.md'))
@@ -139,8 +157,8 @@ test('manifest 在但缺文件 → needs-repair；repair 只补缺失，不改�
   const repaired = initNovelProject({ root: dir, repair: true })
   assert.equal(repaired.status, 'repaired')
   assert.ok(fs.existsSync(path.join(dir, 'AGENTS.md')))
-  assert.ok(fs.existsSync(path.join(dir, '契约', '协作协议.md')))
-  assert.equal(fs.readFileSync(path.join(dir, '中心思想.md'), 'utf8'), '作者已填写')
+  assert.ok(fs.existsSync(path.join(dir, '工作台内部', '契约', '协作协议.md')))
+  assert.equal(fs.readFileSync(path.join(dir, 'README.md'), 'utf8'), '作者改过的说明')
   assert.equal(initNovelProject({ root: dir }).status, 'already-initialized')
 })
 
@@ -183,12 +201,12 @@ test('初始化后的自查脚本通过；审读脚本生成 JSON 与报告', (t
     '',
   ].join('\n'), 'utf8')
 
-  const checkOut = execFileSync(process.execPath, [path.join(dir, '脚本', '项目自查.mjs')], {
+  const checkOut = execFileSync(process.execPath, [path.join(dir, '工作台内部', '脚本', '项目自查.mjs')], {
     cwd: dir, encoding: 'utf8',
   })
   assert.match(checkOut, /自查通过/)
 
-  const jsonOut = execFileSync(process.execPath, [path.join(dir, '脚本', '可读性审读.mjs'), '--json'], {
+  const jsonOut = execFileSync(process.execPath, [path.join(dir, '工作台内部', '脚本', '可读性审读.mjs'), '--json'], {
     cwd: dir, encoding: 'utf8',
   })
   const report = JSON.parse(jsonOut)
@@ -197,12 +215,12 @@ test('初始化后的自查脚本通过；审读脚本生成 JSON 与报告', (t
   assert.ok(report.totals.chars > 20)
   assert.ok(report.totals.sentences >= 4)
 
-  const runOut = execFileSync(process.execPath, [path.join(dir, '脚本', '可读性审读.mjs')], {
+  const runOut = execFileSync(process.execPath, [path.join(dir, '工作台内部', '脚本', '可读性审读.mjs')], {
     cwd: dir, encoding: 'utf8',
   })
   assert.match(runOut, /已写入/)
-  assert.ok(fs.existsSync(path.join(dir, '质检', '最近一次审读.md')))
-  const md = fs.readFileSync(path.join(dir, '质检', '最近一次审读.md'), 'utf8')
+  assert.ok(fs.existsSync(path.join(dir, '工作台内部', '质检', '最近一次审读.md')))
+  const md = fs.readFileSync(path.join(dir, '工作台内部', '质检', '最近一次审读.md'), 'utf8')
   assert.match(md, /可读性审读报告/)
   assert.match(md, /逐篇指标/)
 })
@@ -210,18 +228,18 @@ test('初始化后的自查脚本通过；审读脚本生成 JSON 与报告', (t
 test('没有正文属于未审读，不是通过：--strict 失败，JSON 标记 no-input', (t) => {
   const dir = tempDir(t)
   initNovelProject({ root: dir })
-  const out = execFileSync(process.execPath, [path.join(dir, '脚本', '可读性审读.mjs'), '--stdout'], {
+  const out = execFileSync(process.execPath, [path.join(dir, '工作台内部', '脚本', '可读性审读.mjs'), '--stdout'], {
     cwd: dir, encoding: 'utf8',
   })
   assert.match(out, /未执行审读/)
-  const json = JSON.parse(execFileSync(process.execPath, [path.join(dir, '脚本', '可读性审读.mjs'), '--json'], { cwd: dir, encoding: 'utf8' }))
+  const json = JSON.parse(execFileSync(process.execPath, [path.join(dir, '工作台内部', '脚本', '可读性审读.mjs'), '--json'], { cwd: dir, encoding: 'utf8' }))
   assert.equal(json.status, 'no-input')
   assert.equal(json.files.length, 0)
-  const runOut = execFileSync(process.execPath, [path.join(dir, '脚本', '可读性审读.mjs')], { cwd: dir, encoding: 'utf8' })
+  const runOut = execFileSync(process.execPath, [path.join(dir, '工作台内部', '脚本', '可读性审读.mjs')], { cwd: dir, encoding: 'utf8' })
   assert.match(runOut, /未执行审读/)
   assert.doesNotMatch(runOut, /已写入.*0 篇/)
   assert.throws(
-    () => execFileSync(process.execPath, [path.join(dir, '脚本', '可读性审读.mjs'), '--strict'], { cwd: dir, encoding: 'utf8' }),
+    () => execFileSync(process.execPath, [path.join(dir, '工作台内部', '脚本', '可读性审读.mjs'), '--strict'], { cwd: dir, encoding: 'utf8' }),
     (error) => error.status === 1,
   )
 })
@@ -235,14 +253,14 @@ test('审读脚本能标出超长句、超长段与重复段落；--strict 以 1
     '---', 'id: CH-0001', 'type: chapter', 'title: 第1章 测试', 'status: draft', 'volume: 1', 'chapter: 1', 'updated: 2026-12-24', '---',
     '', longSentence, '', longParagraph, '', longParagraph, '',
   ].join('\n'), 'utf8')
-  const jsonOut = execFileSync(process.execPath, [path.join(dir, '脚本', '可读性审读.mjs'), '--json'], { cwd: dir, encoding: 'utf8' })
+  const jsonOut = execFileSync(process.execPath, [path.join(dir, '工作台内部', '脚本', '可读性审读.mjs'), '--json'], { cwd: dir, encoding: 'utf8' })
   const report = JSON.parse(jsonOut)
   const issues = report.results[0].issues
   assert.ok(issues.some(i => i.level === '需关注' && i.kind === '长句'))
   assert.ok(issues.some(i => i.level === '需关注' && i.kind === '重复段落'))
   assert.ok(issues.some(i => i.kind === '重复短语候选'))
   assert.ok(report.totals.alerts >= 2)
-  assert.throws(() => execFileSync(process.execPath, [path.join(dir, '脚本', '可读性审读.mjs'), '--strict', '--stdout'], { cwd: dir, encoding: 'utf8' }), e => e.status === 1)
+  assert.throws(() => execFileSync(process.execPath, [path.join(dir, '工作台内部', '脚本', '可读性审读.mjs'), '--strict', '--stdout'], { cwd: dir, encoding: 'utf8' }), e => e.status === 1)
 })
 
 test('命令输入解析：书名、--repair 与 --allow-nonempty', () => {
@@ -250,4 +268,42 @@ test('命令输入解析：书名、--repair 与 --allow-nonempty', () => {
   assert.deepEqual(parseInitCommandInput('  --repair  '), { title: undefined, allowNonEmpty: false, repair: true })
   assert.deepEqual(parseInitCommandInput(' --allow-nonempty 我的 书名 '), { title: '我的 书名', allowNonEmpty: true, repair: false })
   assert.equal(parseInitCommandInput('--force').allowNonEmpty, true)
+})
+
+test('设定集.html：初始化时自动生成，资料库新加的人物和设定会出现在里面', (t) => {
+  const dir = tempDir(t)
+  initNovelProject({ root: dir })
+  const bookPath = path.join(dir, '设定集.html')
+  const generator = path.join(dir, '工作台内部', '脚本', '生成设定集.mjs')
+  let html = fs.readFileSync(bookPath, 'utf8')
+  assert.match(html, /《未命名作品》/)
+  assert.match(html, /TONE-001/)
+  assert.match(html, /data-entry/)
+  assert.match(html, /搜人物/)
+
+  const character = path.join(dir, '资料库', '人物', 'CHAR-001-林晚.md')
+  fs.writeFileSync(character, [
+    '---', 'id: CHAR-001', 'type: character', 'title: 林晚', 'status: canon',
+    'source: 测试', 'confirmed_by: 作者', 'confirmed_at: 2026-12-25', 'updated: 2026-12-25',
+    'supersedes: []', 'tags: [主角, 抄书人]', '---', '',
+    '# 林晚', '', '## 她想要什么', '', '她想知道那封信是谁写的。', '',
+    '- 怕黑', '- 嘴硬', '',
+  ].join('\n'), 'utf8')
+  fs.writeFileSync(path.join(dir, '资料库', '设定', 'SET-001-旧城.md'), [
+    '---', 'id: SET-001', 'type: setting', 'title: 旧城', 'status: draft', 'updated: 2026-12-25', '---', '',
+    '# 旧城', '', '一座被雪压住的城。', '',
+  ].join('\n'), 'utf8')
+  const out = execFileSync(process.execPath, [generator], { cwd: dir, encoding: 'utf8' })
+  assert.match(out, /已生成 设定集\.html/)
+  html = fs.readFileSync(bookPath, 'utf8')
+  assert.match(html, /林晚/)
+  assert.match(html, /她想知道那封信是谁写的。/)
+  assert.match(html, /data-status="canon"/)
+  assert.match(html, /已确认/)
+  assert.match(html, /旧城/)
+  assert.match(html, /data-status="draft"/)
+  assert.match(html, /CHAR-001/)
+  assert.match(html, /#主角/)
+  // generator only writes 设定集.html; 资料库 source remains unchanged
+  assert.match(fs.readFileSync(character, 'utf8'), /status: canon/)
 })

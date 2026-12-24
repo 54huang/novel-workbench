@@ -20,16 +20,19 @@ const HELP = `小说工作台（novel-workbench）— 给小说作者的工作�
 
   novel-workbench repair [目录]
       已有 .novel/workbench.json 但缺少初始化文件时，只补齐缺失的种子文件。
-      不覆盖已有内容（包括你改过的中心思想.md）。
+      不覆盖已有内容（包括你改过的设定文件）。
 
   novel-workbench check [目录]
-      运行项目里的 脚本/项目自查.mjs，检查结构、manifest、条目 id 与状态。
+      运行项目里的 工作台内部/脚本/项目自查.mjs，检查结构、manifest、条目 id 与状态。
 
   novel-workbench audit [目录] [--stdout | --json | --strict | --out 路径]
-      运行项目里的 脚本/可读性审读.mjs。没有正文时属于「未审读」，--strict 退出码为 1。
+      运行项目里的 工作台内部/脚本/可读性审读.mjs。没有正文时属于「未审读」，--strict 退出码为 1。
 
   novel-workbench prompt [目录]
       打印一份可粘贴进任意聊天 AI 的「通用提示词」。
+
+  novel-workbench settings [目录] [--watch]
+      根据 资料库/ 重新生成 设定集.html。加 --watch 会盯着资料库，一有改动就自动刷新。
 
   novel-workbench --help | --version
 
@@ -152,18 +155,21 @@ if (argv.length === 0 || argv[0] === '--help' || argv[0] === '-h' || argv[0] ===
   else if (command === 'check') {
     const { root, rest: extra } = splitDirAndRest(rest)
     if (extra.length > 0) { err('check 不接受额外参数。'); process.exitCode = 2 }
-    else runProjectScript(root, '脚本/项目自查.mjs', [])
+    else runProjectScript(root, '工作台内部/脚本/项目自查.mjs', [])
   } else if (command === 'audit') {
     const { root, rest: extra } = splitDirAndRest(rest)
-    runProjectScript(root, '脚本/可读性审读.mjs', extra)
+    runProjectScript(root, '工作台内部/脚本/可读性审读.mjs', extra)
   } else if (command === 'prompt') {
     const { root, rest: extra } = splitDirAndRest(rest)
     if (extra.length > 0) { err('prompt 不接受额外参数。'); process.exitCode = 2 }
     else {
-      const promptFile = path.join(root, '适配', '通用提示词.md')
+      const promptFile = path.join(root, '工作台内部', '适配', '通用提示词.md')
       if (fs.existsSync(promptFile)) out(fs.readFileSync(promptFile, 'utf8'))
       else { err(`找不到 ${promptFile}。请先在这个目录初始化工作台。`); process.exitCode = 1 }
     }
+  } else if (command === 'settings') {
+    const { root, rest: extra } = splitDirAndRest(rest)
+    runProjectScript(root, '工作台内部/脚本/生成设定集.mjs', extra)
   } else {
     err(`不认识的命令：${command}\n\n${HELP}`)
     process.exitCode = 2
