@@ -76,5 +76,5 @@
 
 - 工作台内部怎么看：`工作台内部/README.md`
 - 给 AI 的详细约定：`工作台内部/契约/README.md`
-- 这个项目从哪来、更多说明：<https://github.com/54huang/novel-workbench>
+- 这个项目从哪来、更多说明：<https://github.com/54huang/novel-workbench-writers-station>
 - 当前没有自动发布、没有自动抓取平台内容；本地文件才是你的底本。

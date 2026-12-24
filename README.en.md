@@ -1,6 +1,5 @@
-# novel-workbench
-
-[![tests](https://github.com/54huang/novel-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/54huang/novel-workbench/actions/workflows/ci.yml)
+# novel-workbench — a writing workstation for web-fiction authors
+[![tests](https://github.com/54huang/novel-workbench-writers-station/actions/workflows/ci.yml/badge.svg)](https://github.com/54huang/novel-workbench-writers-station/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **A writing workbench for novelists.** It helps you keep characters, lore, timelines and the next step of your story
@@ -12,7 +11,7 @@ Primarily made for Chinese web-fiction authors (Fanqie / Qidian); other long-for
 
 ## Fastest start: paste this to your AI
 
-> Fetch https://github.com/54huang/novel-workbench locally and set it up for me (install it as a DSH plugin if I use DSH).
+> Fetch https://github.com/54huang/novel-workbench-writers-station locally and set it up for me (install it as a DSH plugin if I use DSH).
 > This is my first time — please teach me step by step: initialize my novel workbench, tell me what to look at first,
 > what to fill in first, and where to see my setting book.
 
@@ -64,7 +63,7 @@ It never publishes for you, never scrapes platforms, and never edits your manusc
 Needs Node 20+.
 
 ```bash
-git clone https://github.com/54huang/novel-workbench.git
+git clone https://github.com/54huang/novel-workbench-writers-station.git
 cd novel-workbench
 node bin/novel-workbench.mjs init ../my-novel --title "My Novel"
 ```

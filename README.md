@@ -1,9 +1,9 @@
-# novel-workbench · 小说工作台
+# 小说工作台 · 给网文作者的写作工作站
 
-[![tests](https://github.com/54huang/novel-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/54huang/novel-workbench/actions/workflows/ci.yml)
+[![tests](https://github.com/54huang/novel-workbench-writers-station/actions/workflows/ci.yml/badge.svg)](https://github.com/54huang/novel-workbench-writers-station/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**给小说作者的写作工作台：帮你把人物、设定、时间线和故事的下一步理清楚。**
+**小说工作台（novel-workbench）——给网文作者的写作工作站：帮你把人物、设定、时间线和故事的下一步理清楚。**
 不是 AI 自动写小说机器——你仍然是作者，它和 AI 助手只是帮你整理、提醒和审读。
 主要给写**网文**（番茄、起点这类）的作者用；写别的长篇也可以。
 
@@ -11,7 +11,7 @@
 
 ## 最快开始：把这句话发给你的 AI
 
-> 请把 https://github.com/54huang/novel-workbench 拉取到本地，安装好（如果我用的是 DSH，就把它设置为 DSH 插件）。
+> 请把 https://github.com/54huang/novel-workbench-writers-station 拉取到本地，安装好（如果我用的是 DSH，就把它设置为 DSH 插件）。
 > 我是第一次用，请一步一步教我：先帮我初始化小说工作台，再告诉我先看什么、先填什么、去哪里看设定集。
 
 复制上面这段，发给你的 AI 就行：
@@ -76,7 +76,7 @@
 在终端里（需要 Node 20 或更新版本）：
 
 ```bash
-git clone https://github.com/54huang/novel-workbench.git
+git clone https://github.com/54huang/novel-workbench-writers-station.git
 cd novel-workbench
 
 node bin/novel-workbench.mjs init ../我的小说 --title "我的书名"
@@ -169,7 +169,7 @@ node bin/novel-workbench.mjs init ../我的小说 --title "我的书名"
 - 一些 AI 工具（如果你在用 Claude Code、Gemini CLI、Cursor 或 Copilot 的话）的小入口藏在 `工作台内部/适配/`，按那里的说明放一下即可；没听过这些名字可以直接忽略。
 - 想深读：[作者流程](docs/author-workflow.md)、[为什么值得用与推荐话术](docs/recommendation.md)、
   [实现与目录说明](docs/architecture.md)、[文档目录](docs/README.md)、[Roadmap](ROADMAP.md)。
-- GitHub：<https://github.com/54huang/novel-workbench>（MIT）。
+- GitHub：<https://github.com/54huang/novel-workbench-writers-station>（MIT）。
 
 ---
 

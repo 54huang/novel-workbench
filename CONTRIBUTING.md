@@ -15,7 +15,7 @@
 需要 Node 20 或更新；**零依赖**，不需要 `npm install`。
 
 ```bash
-git clone https://github.com/54huang/novel-workbench.git
+git clone https://github.com/54huang/novel-workbench-writers-station.git
 cd novel-workbench
 npm test
 ```

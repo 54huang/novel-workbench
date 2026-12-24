@@ -1,7 +1,7 @@
 {
   "name": "novel-workbench",
   "version": "1.3.0",
-  "description": "给小说作者的写作工作台初始化套件：资料库、可读的 设定集.html、模板、契约、审读脚本与 AI 协作约束；含通用 CLI 与可选 DSH 插件。",
+  "description": "小说工作台 · 给网文作者的写作工作站：资料库、可读的 设定集.html、模板、契约、审读脚本与 AI 协作约束；含通用 CLI 与可选 DSH 插件。",
   "license": "MIT",
   "author": "54huang",
   "type": "module",
@@ -17,13 +17,13 @@
     "dsh-plugin",
     "writing-tool"
   ],
-  "homepage": "https://github.com/54huang/novel-workbench#readme",
+  "homepage": "https://github.com/54huang/novel-workbench-writers-station#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/54huang/novel-workbench.git"
+    "url": "git+https://github.com/54huang/novel-workbench-writers-station.git"
   },
   "bugs": {
-    "url": "https://github.com/54huang/novel-workbench/issues"
+    "url": "https://github.com/54huang/novel-workbench-writers-station/issues"
   },
   "engines": {
     "node": ">=20",
