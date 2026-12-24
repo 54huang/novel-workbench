@@ -13,6 +13,36 @@ AI-collaboration contracts.
 
 [中文 README](README.md) · [Author workflow (zh)](docs/author-workflow.md) · [Architecture (zh)](docs/architecture.md)
 
+## Why it is worth a try
+
+If you are writing a long novel or web serial — lore in your notes, plot threads in chat histories,
+chapters in `final_v3.docx` — what you may need is not another AI that writes for you, but a **writing workbench you can maintain**.
+
+- **Before you write**: one command scaffolds the library, templates, contracts and audit scripts. Settings, characters,
+  timeline and outline have a home from day one.
+- **While you write**: AI is a bounded editor and organizer. It understands voice-transcription slip-ups by pinyin and context,
+  restates before acting, never silently changes canon; at your request it can rehearse your outline as a
+  clearly-labelled *simulation draft* to surface gaps.
+- **As the book grows**: canon changes, proposals, publication records and discrepancies all leave a paper trail.
+
+### Strengths at a glance
+
+- **One-command, safe setup** — never overwrites existing files; non-empty directories are blocked by default.
+- **Canon with states and precedence** — `draft → canon → published`, `supersedes` chains, change proposals (`CHG-…`).
+- **Voice-first input** — homophone / near-homophone tolerance by pinyin and context; only for instructions, never for canon names.
+- **Disciplined AI collaboration** — restate first, wait for confirmation; admit uncertainty; no invented canon or quotes.
+- **An editor with opinions** — disagreement comes as conclusion → evidence → cost → alternative, graded 硬伤 / 建议 / 口味.
+- **Simulation drafts as a sandbox** — pre-run the plot, get a “reading diagnosis” of gaps; it is never the manuscript,
+  never auto-promoted, never auto-published.
+- **Update and publishing ledgers** — local copy is master; no “verified in sync” without a real comparison.
+- **No vendor lock-in** — plain Markdown + JSON + Node scripts; works with Claude Code, Codex, Cursor, Gemini CLI, DSH,
+  or any chat AI via the portable prompt.
+- **Zero dependencies, local-first** — no npm dependencies; no network, no auto-publish.
+
+**Best for** authors of long stories with lots of lore who want AI as a careful editorial assistant and want the files
+to stay local and portable. **Not for** people who want a one-click AI novel generator, a word processor, or a platform that
+publishes automatically.
+
 ## Quick start
 
 ### 1. Universal CLI — any AI, Node 20+
@@ -51,6 +81,25 @@ This repository is also a DeepSeek Harness bundle (`dsh.bundle.patch`). Add this
 `模板/` templates; `正文/` manuscript; `试写/` simulation drafts (not manuscript); `变更提案/` change proposals;
 `研究/` style research; `发布/` platform ledgers; `质检/` audit reports; `脚本/` zero-dependency scripts;
 `适配/` any-AI usage guide; `.novel/workbench.json` manifest.
+
+### What each part does for you
+
+| Part | What it does for you | When to use |
+|---|---|---|
+| `AGENTS.md` + `CLAUDE.md` / `GEMINI.md` / `.cursor` / `.github` | The “employment manual” for AI: restate gate, homophone tolerance, canon rules, honesty, editorial stance. Each tool finds its own adapter. | Every new chat |
+| `中心思想.md` | The story's compass: what it asks, what it promises readers, what it refuses to do. **Blank — the author fills it.** | Before drafting |
+| `契约/` | Contracts: creative charter, collaboration protocol, canon contract, platform lens, style-study, sync, quality rules. | When rules conflict or you're unsure |
+| `资料库/` | Single source of truth: tone, settings, world, characters, timeline, outline + index. | Reference before each chapter |
+| `模板/` | Standard forms for characters, settings, world, tone, timeline events, volume/chapter outlines, chapters, changes, style studies, simulation drafts. | Before adding anything |
+| `正文/` | The author's manuscript, by volume; `draft → review → final → published`. | Where you write |
+| `试写/` + `模板/模拟试写稿.md` | AI simulation drafts: rehearse outlines and find gaps. Marked not-manuscript; not canon; never mixed into `正文/`. | When you want a dry run |
+| `变更提案/` | `CHG-…` proposals for changing canon or resolving conflicts: current state, options, costs. Author decides. | Before touching confirmed canon |
+| `研究/` | Style research and external references (URL + access date); never canon. | When learning a style |
+| `发布/` | Fanqie / Qidian publication ledgers, discrepancy reports, local-master workflow. | Publishing and verification |
+| `质检/` + `脚本/` | Readability audit reports plus zero-dependency `check` and `audit` scripts (sentence/paragraph length, dialogue share, repetition…). | After a chapter |
+| `适配/` | Any-AI guides and a copy-paste portable prompt. | Switching AI tools or using plain chat |
+| `bin/novel-workbench.mjs` | CLI: `init / repair / check / audit / prompt`; works without DSH. | First-time setup |
+| DSH plugin (optional) | `/novel-init`, the `novel_init` tool, and automatic project-level constraint injection. | When using DSH |
 
 ## Core rules
 
