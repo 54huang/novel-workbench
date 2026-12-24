@@ -80,8 +80,8 @@ novel-workbench audit [dir] [--stdout|--json|--strict|--out PATH]
 novel-workbench prompt [dir]
 ```
 
-Exit codes: `0` success/audited; `1` blocked/needs-repair/not audited (empty manuscript is **not** a pass);
-`2` usage/runtime error.
+Exit codes: `0` success/audited; `1` blocked/needs-repair/not audited (empty manuscript is **not** a pass),
+or `--strict` found 「需关注」 items; `2` usage/runtime error.
 
 ## Honest limits
 

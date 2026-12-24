@@ -118,7 +118,7 @@ novel-workbench prompt [目录]            # 打印可粘贴的通用 AI 提示�
 novel-workbench --help | --version
 ```
 
-- 退出码：`0` 成功 / 已审读；`1` 被安全闸阻止 / needs-repair / 未审读；`2` 用法或运行错误。
+- 退出码：`0` 成功 / 已审读；`1` 被安全闸阻止 / needs-repair / 未审读，或 `--strict` 下有「需关注」项；`2` 用法或运行错误。
 - 没有正文时 `audit` 是「未审读」：`--strict` 退出码为 1，**空稿不是通过**。
 
 ## 安全与边界（诚实说明）

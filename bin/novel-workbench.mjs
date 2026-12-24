@@ -33,7 +33,7 @@ const HELP = `小说工作台（novel-workbench）— 给小说作者的工作�
 
   novel-workbench --help | --version
 
-退出码：0 成功 / 已审读；1 被安全闸阻止 / 需要处理 / 未审读；2 用法或运行错误。
+退出码：0 成功 / 已审读；1 被安全闸阻止 / 需要处理 / 未审读 / --strict 有「需关注」项；2 用法或运行错误。
 `;
 
 function out(text = '') {
