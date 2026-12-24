@@ -49,4 +49,4 @@ tags: []
 
 | 日期 | 改了什么 | 依据 | 确认 |
 |---|---|---|---|
-| 初始化时 | 初始化占位（draft） | dsh-novel-workbench 初始化 | — |
+| 初始化时 | 初始化占位（draft） | novel-workbench 初始化 | — |

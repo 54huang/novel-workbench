@@ -80,7 +80,7 @@ function listCandidateFiles(config) {
   const includes = config.include.map(globToRegExp)
   const excludes = config.exclude.map(globToRegExp)
   const files = []
-  const skippedDirs = new Set(['node_modules', '.git', '.novel', 'dsh-novel-workbench', '质检'])
+  const skippedDirs = new Set(['node_modules', '.git', '.novel', 'dsh-novel-workbench', 'novel-workbench', '质检'])
   const walk = (dir) => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       if (entry.isDirectory()) {
