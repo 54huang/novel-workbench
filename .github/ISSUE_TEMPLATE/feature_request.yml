@@ -1,0 +1,21 @@
+name: Feature request
+description: 建议一个对作者有帮助的改进
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你现在遇到什么困难
+      description: 是梳理、更新、设定一致性、审读还是别的？
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 你希望怎么解决
+  - type: textarea
+    id: boundary
+    attributes:
+      label: 边界
+      description: 这个建议是否涉及自动写正文、自动发布、修改正典或平台数据？请说明应由谁确认。

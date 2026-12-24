@@ -1,0 +1,44 @@
+name: Bug report
+description: 报告一个可复现的问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢报告。请**不要**贴个人小说正文、凭据或隐私信息。
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 实际结果是什么？
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 你期待什么
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 怎么复现
+      description: 用的命令或对话（请去掉个人内容）
+      placeholder: |
+        1. node bin/novel-workbench.mjs init ...
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 环境
+      placeholder: Windows 11 / Node 24 / DSH 0.3.0-rc.3 等
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: 安全检查
+      options:
+        - label: 我已确认内容里没有个人小说、API key 或隐私信息
+          required: true

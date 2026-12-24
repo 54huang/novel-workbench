@@ -1,0 +1,62 @@
+{
+  "name": "novel-workbench",
+  "version": "1.0.0",
+  "description": "给小说作者的写作工作台初始化套件：资料库、契约、模板、可读性审读脚本与 AI 协作约束；含通用 CLI 与可选 DSH 插件。",
+  "license": "MIT",
+  "author": "54huang",
+  "type": "module",
+  "keywords": [
+    "novel",
+    "writing",
+    "worldbuilding",
+    "outline",
+    "world-building",
+    "workbench",
+    "template",
+    "chinese",
+    "dsh-plugin",
+    "writing-tool"
+  ],
+  "homepage": "https://github.com/54huang/novel-workbench#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/54huang/novel-workbench.git"
+  },
+  "bugs": {
+    "url": "https://github.com/54huang/novel-workbench/issues"
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": "^0.3.0-rc.3"
+  },
+  "bin": {
+    "novel-workbench": "./bin/novel-workbench.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "bin",
+    "index.js",
+    "lib",
+    "assets",
+    "locale",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "docs"
+  ],
+  "scripts": {
+    "test": "node --test test/scaffold.test.mjs test/cli.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Novel Workbench",
+    "description": "A workbench initializer for novelists: scaffolds a canon library, templates, contracts and readability audit scripts, then injects hard constraints for AI collaborators — restate-first gate, voice/homophone tolerance, canon priority, 'simulation draft is not manuscript', honesty and local-master rules. Type /novel-init to initialize an empty working directory, optionally followed by a title; the agent can also call the novel_init tool. Non-empty directories are blocked without changes by default (--allow-nonempty needs explicit author consent); --repair fills only missing files. Existing files are never overwritten. This plugin adds no browser tools and never publishes or syncs online content automatically."
+  }
+}

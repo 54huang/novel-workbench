@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "include": ["正文/**/*.md"],
+  "exclude": ["**/README.md", "**/_*.md"],
+  "thresholds": {
+    "sentenceLong": 45,
+    "sentenceVeryLong": 80,
+    "longSentenceShareMax": 0.25,
+    "veryLongSentenceCountMax": 0,
+    "veryLongSentenceShareMax": 0.05,
+    "paragraphLong": 220,
+    "paragraphVeryLong": 400,
+    "longParagraphShareMax": 0.2,
+    "veryLongParagraphCountMax": 0,
+    "exclamationPer1000Max": 12,
+    "ellipsisPer1000Max": 12,
+    "repeatedGramLength": 5,
+    "repeatedGramMinCount": 6,
+    "repeatedOpeningLength": 4,
+    "repeatedOpeningMinCount": 4,
+    "duplicateParagraphMinLength": 30
+  }
+}
