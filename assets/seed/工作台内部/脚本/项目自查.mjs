@@ -39,6 +39,7 @@ const REQUIRED_FILES = [
   '工作台内部/适配/cursor/novel-workbench.mdc',
   '工作台内部/适配/copilot/copilot-instructions.md',
   '工作台内部/README.md',
+  '工作台内部/新手引导.md',
   '资料库/README.md',
   '资料库/总索引.md',
   '资料库/基调/TONE-001-基调.md',

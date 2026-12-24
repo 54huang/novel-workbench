@@ -25,6 +25,7 @@ test('种子文件覆盖所有关键契约、模板与脚本', () => {
   for (const required of [
     'AGENTS.md',
     '工作台内部/README.md',
+    '工作台内部/新手引导.md',
     '工作台内部/契约/创作宪章.md',
     '工作台内部/契约/协作协议.md',
     '工作台内部/契约/设定契约.md',
@@ -78,6 +79,9 @@ test('首次初始化写入完整骨架与 manifest', (t) => {
   assert.match(prompt, /谐音/)
   assert.match(prompt, /模拟试写稿/)
   assert.doesNotMatch(prompt, /中心思想/)
+  assert.match(prompt, /新手引导/)
+  assert.match(fs.readFileSync(path.join(dir, '工作台内部', '新手引导.md'), 'utf8'), /一次只走一步/)
+  assert.match(fs.readFileSync(path.join(dir, 'README.md'), 'utf8'), /第一次用/)
 })
 
 test('没有书名的默认初始化也可以用', (t) => {

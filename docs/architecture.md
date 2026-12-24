@@ -72,6 +72,15 @@
 - `工作台内部/适配/通用提示词.md` 是可粘贴进聊天 AI 的摘要入口；`工作台内部/适配/README.md` 解释纯聊天界面无文件读写时的限制。
 - `bin/novel-workbench.mjs prompt` 打印它。
 
+## 新手引导
+
+- `assets/seed/工作台内部/新手引导.md` 是给 AI 的操作手册：一次只走一步、只问一个问题。
+- 触发：作者说「第一次用 / 第一次安装 / 教我如何使用 / 怎么开始」→ `AGENTS.md`、system prompt
+  与 `novel_init` 工具说明都会指向它；先按复述确认门确认，再开始。
+- 流程：看 `.novel/workbench.json` 是否已初始化 → 带作者打开 `设定集.html` → 一句话故事（填 OUT-001）
+  → 主角（CHAR-001）→ 可选世界规矩（WORLD-001）→ 收尾并告诉他「想知道什么直接问」。
+- 修改数据后调用 `node 工作台内部/脚本/生成设定集.mjs` 刷新；`设定集.html` 是派生物，不是事实源。
+
 ## 资料库状态与优先级
 
 - 状态：`draft` / `proposed` / `canon` / `published` / `retired`。

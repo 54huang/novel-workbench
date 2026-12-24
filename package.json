@@ -1,6 +1,6 @@
 {
   "name": "novel-workbench",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "给小说作者的写作工作台初始化套件：资料库、可读的 设定集.html、模板、契约、审读脚本与 AI 协作约束；含通用 CLI 与可选 DSH 插件。",
   "license": "MIT",
   "author": "54huang",

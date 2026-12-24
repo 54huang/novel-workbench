@@ -9,6 +9,17 @@ you organise, review and remember.
 
 [中文 README](README.md) · [Author workflow (zh)](docs/author-workflow.md) · [Why & recommendation (zh)](docs/recommendation.md)
 
+## Fastest start: paste this to your AI
+
+> Fetch https://github.com/54huang/novel-workbench locally and set it up for me.
+> This is my first time — please teach me step by step: initialize my novel workbench, tell me what to look at first,
+> what to fill in first, and where to see my setting book.
+
+Any file-capable AI can take it from there (DSH can install this repo as a plugin; other tools just follow the README).
+It reads the newcomer guide (`工作台内部/新手引导.md`) and asks **one small question at a time**:
+one-sentence story → first character → (optional) one world rule. Then:
+**open `设定集.html` to see what you have; just ask the AI where anything is.**
+
 ## What is it?
 
 One command creates a small, durable writing studio around your novel:
